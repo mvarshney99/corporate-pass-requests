@@ -16,7 +16,7 @@ export const corppassApprovalFlow = Flow(
         {
             table: 'x_temp3_corppass_request',
             condition: 'pass_status=awaiting_approval',
-            trigger_strategy: 'unique_changes',
+            trigger_strategy: 'once',
         }
     ),
     (params) => {
@@ -101,6 +101,8 @@ export const corppassApprovalFlow = Flow(
                             parent: wfa.dataPill(params.trigger.current, 'reference'),
                             short_description: 'Corporate Pass Fulfillment Task',
                             assignment_group: wfa.dataPill(fulfillmentGroupLookup.Record, 'reference'),
+                            active: true,
+                            state: 1,
                             priority: 3,
                         }),
                     }

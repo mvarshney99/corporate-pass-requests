@@ -3,6 +3,7 @@ import {
     setTaskDefaultsBeforeInsert,
     syncDocumentVerification,
     syncParentOnTaskComplete,
+    syncTaskActiveBeforeUpdate,
     validateRequestBeforeSave,
 } from '../../server/corppass-handlers'
 
@@ -15,7 +16,7 @@ export const validateCorppassRequestRule = BusinessRule({
     order: 100,
     active: true,
     script: validateRequestBeforeSave,
-    description: 'Validates FIN/NRIC format, enforces role requirement on submit, and aligns task state on terminal status.',
+    description: 'Validates FIN/NRIC format, maintains masked identifier, wipes raw PII on close, enforces role, and aligns task state.',
 })
 
 export const setCorppassTaskDefaultsRule = BusinessRule({
@@ -27,7 +28,19 @@ export const setCorppassTaskDefaultsRule = BusinessRule({
     order: 100,
     active: true,
     script: setTaskDefaultsBeforeInsert,
-    description: 'Derives child task_type from the parent Corporate Pass Request request_type.',
+    description: 'Ensures task starts active/open and derives child task_type and summary from parent request.',
+})
+
+export const syncCorppassTaskActiveRule = BusinessRule({
+    $id: Now.ID['cpr_br_task_sync_active'],
+    name: 'Sync Corporate Pass Task Active State',
+    table: 'x_temp3_corppass_task',
+    when: 'before',
+    action: ['update'],
+    order: 100,
+    active: true,
+    script: syncTaskActiveBeforeUpdate,
+    description: 'Keeps active flag synchronized with task state on update.',
 })
 
 export const syncParentRequestOnTaskCompleteRule = BusinessRule({

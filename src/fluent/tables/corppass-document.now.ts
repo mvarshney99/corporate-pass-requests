@@ -28,6 +28,7 @@ export const x_temp3_corppass_document = Table({
             maxLength: 60,
             mandatory: true,
             default: 'authorization_letter',
+            dropdown: 'dropdown_without_none',
             choices: {
                 authorization_letter: { label: 'Authorization Letter', sequence: 10 },
                 identity_proof: { label: 'Identity Verification', sequence: 20 },
@@ -41,6 +42,7 @@ export const x_temp3_corppass_document = Table({
             maxLength: 40,
             mandatory: true,
             default: 'pending',
+            dropdown: 'dropdown_without_none',
             choices: {
                 pending: { label: 'Pending', sequence: 10 },
                 verified: { label: 'Verified', sequence: 20 },

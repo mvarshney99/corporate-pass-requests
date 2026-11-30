@@ -36,12 +36,22 @@ The user requested 5 core statuses (`Open`, `Awaiting Approval`, `Awaiting User 
 ## 5. Security & PII Design
 - **Roles:** `x_temp3_corppass.requester`, `.approver`, `.fulfiller`, `.auditor`, `.admin`
 - **Groups (`sys_user_group` + `sys_group_has_role`):** `Corporate Pass Approvers`, `Corporate Pass Fulfillment Team`, `Corporate Pass Admin Team`
-- **PII Controls (`fin_nric`):**
+- **PII Controls (`fin_nric` & `fin_nric_masked`):**
   - Format validated in before-insert/update Business Rule (`^[STFGM]\d{7}[A-Z]$`)
-  - Field-level `Acl` restricts `read` to `fulfiller`, `admin`, and request owner/beneficiary (blocks `approver`, `auditor`, and general users)
-  - Field-level `Acl` restricts `write` to `admin` and owner only while new or `Open`
-  - Excluded from all `List` views, `Dashboard` widgets, and `EmailNotification` payloads
-  - **Planned v1.1:** Last-4-character masking display field (`S****567A`)
+  - Raw `fin_nric` has `no_audit: true` and `no_text_index: true` so raw PII never leaks into `sys_audit` or text search
+  - `fin_nric_masked` (`*****567A`) displays only the last 4 characters on forms, lists, and the Operations Dashboard
+  - Field-level `Acl` restricts `fin_nric` `read` to active requests for `fulfiller`/`admin` and `Open` requests for owner; `write` is restricted to `admin` (while active) and owner while new/`Open`
+  - **Post-Closure Auto-Wipe (v1.1):** When `pass_status` transitions to `Complete` or `Rejected`, `validateRequestBeforeSave` wipes raw `fin_nric` (`''`) while retaining `fin_nric_masked` for audit traceability
+  - Raw `fin_nric` is excluded from all `List` views, `Dashboard` widgets, and `EmailNotification` payloads
+
+## 5.1. v1.1 UX & Workflow Improvements
+- Read-only `number` (`OverrideColumn` `display_read_only`) on Requests and Tasks, and read-only `pass_status` (relabelled **`Status`**) on the form.
+- Choice dropdowns (`dropdown_without_none` / `dropdown_with_none`) with display labels on Request Type, Status, Corporate Pass Role, Task Type, Document Type, and Verification Status.
+- Single conflict-free UI Policy enforcing `corppass_role` visibility and mandatory behavior for `New`/`Change` requests (plus server-side validation).
+- Approval Flow uses `trigger_strategy: 'once'` (preventing duplicate approval records/emails) and sets `active: true, state: 1` explicitly on child fulfillment tasks.
+- `awaitingApprovalNotification` notifies only the requester (Approvers receive the single OOTB approval email); `sendToCreator: true` enabled on downstream notifications so single-user activation alerts fire reliably.
+- Related lists configured on `x_temp3_corppass_request` Default view (`sysapproval_approver.sysapproval`, `x_temp3_corppass_task.parent`, `x_temp3_corppass_document.request`, `task_sla.task`).
+- Added one-click `Complete Fulfillment Task` UI Action, `requested_for` user default, auto-generated `short_description`, and direct 1-click navigator link to the Dashboard.
 
 ## 6. Verification & Build Checklist
 - Off-platform unit tests (`npm run test:unit`) validate pure logic in `src/server/corppass-logic.js`: **5/5 passed**.

@@ -1,4 +1,4 @@
-import { default_view, Form, List } from '@servicenow/sdk/core'
+import { default_view, Form, List, Record } from '@servicenow/sdk/core'
 
 export const corppassRequestForm = Form({
     table: 'x_temp3_corppass_request',
@@ -15,6 +15,7 @@ export const corppassRequestForm = Form({
                         { type: 'table_field', field: 'pass_status' },
                         { type: 'table_field', field: 'requested_for' },
                         { type: 'table_field', field: 'fin_nric' },
+                        { type: 'table_field', field: 'fin_nric_masked' },
                     ],
                     rightElements: [
                         { type: 'table_field', field: 'entity_uen' },
@@ -64,7 +65,7 @@ export const corppassRequestForm = Form({
     ],
 })
 
-// PII Safeguard: fin_nric is intentionally omitted from default list columns.
+// PII Safeguard: List displays only fin_nric_masked; raw fin_nric is omitted.
 export const corppassRequestList = List({
     table: 'x_temp3_corppass_request',
     view: default_view,
@@ -73,11 +74,62 @@ export const corppassRequestList = List({
         'request_type',
         'pass_status',
         'requested_for',
+        'fin_nric_masked',
         'corppass_role',
         'approval',
         'assignment_group',
         'sys_updated_on',
     ],
+})
+
+// Related Lists on Corporate Pass Request Default view (Approvals, Tasks, Documents, SLAs)
+export const corppassRequestRelatedList = Record({
+    $id: Now.ID['cpr_req_related_list'],
+    table: 'sys_ui_related_list',
+    data: {
+        name: 'x_temp3_corppass_request',
+        view: 'Default view',
+    },
+})
+
+export const relApprovalsEntry = Record({
+    $id: Now.ID['cpr_rel_approvals'],
+    table: 'sys_ui_related_list_entry',
+    data: {
+        list_id: corppassRequestRelatedList,
+        position: 0,
+        related_list: 'sysapproval_approver.sysapproval',
+    },
+})
+
+export const relTasksEntry = Record({
+    $id: Now.ID['cpr_rel_tasks'],
+    table: 'sys_ui_related_list_entry',
+    data: {
+        list_id: corppassRequestRelatedList,
+        position: 1,
+        related_list: 'x_temp3_corppass_task.parent',
+    },
+})
+
+export const relDocumentsEntry = Record({
+    $id: Now.ID['cpr_rel_documents'],
+    table: 'sys_ui_related_list_entry',
+    data: {
+        list_id: corppassRequestRelatedList,
+        position: 2,
+        related_list: 'x_temp3_corppass_document.request',
+    },
+})
+
+export const relSlaEntry = Record({
+    $id: Now.ID['cpr_rel_slas'],
+    table: 'sys_ui_related_list_entry',
+    data: {
+        list_id: corppassRequestRelatedList,
+        position: 3,
+        related_list: 'task_sla.task',
+    },
 })
 
 export const corppassTaskForm = Form({
@@ -118,7 +170,7 @@ export const corppassTaskForm = Form({
 export const corppassTaskList = List({
     table: 'x_temp3_corppass_task',
     view: default_view,
-    columns: ['number', 'parent', 'task_type', 'state', 'assignment_group', 'assigned_to', 'sys_updated_on'],
+    columns: ['number', 'parent', 'task_type', 'state', 'active', 'assignment_group', 'assigned_to', 'sys_updated_on'],
 })
 
 export const corppassDocumentList = List({

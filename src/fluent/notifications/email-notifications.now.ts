@@ -1,13 +1,15 @@
 import { EmailNotification } from '@servicenow/sdk/core'
-import { adminGroup, approverGroup, fulfillmentGroup } from '../security/groups.now'
+import { adminGroup, fulfillmentGroup } from '../security/groups.now'
 
 // PII Safeguard: None of these notifications ever reference fin_nric.
 
+// Approvers already receive the OOTB sysapproval_approver email with Approve/Reject links,
+// so this notification informs only the requester/creator to avoid duplicate approver emails.
 export const awaitingApprovalNotification = EmailNotification({
     $id: Now.ID['cpr_notif_awaiting_approval'],
     table: 'x_temp3_corppass_request',
-    name: 'Corporate Pass - Request Awaiting Approval',
-    description: 'Alerts Corporate Pass Approvers and requester when a request enters Awaiting Approval.',
+    name: 'Corporate Pass - Submitted for Approval',
+    description: 'Confirms to the requester/beneficiary that the request has been submitted for approval.',
     active: true,
     triggerConditions: {
         generationType: 'engine',
@@ -17,14 +19,13 @@ export const awaitingApprovalNotification = EmailNotification({
     },
     recipientDetails: {
         recipientFields: ['requested_for'],
-        recipientGroups: [approverGroup],
         sendToCreator: true,
     },
     emailContent: {
-        subject: 'Approval Required: Corporate Pass ${request_type} (${number})',
+        subject: 'Submitted for Approval: Corporate Pass ${request_type} (${number})',
         importance: 'high',
         messageHtml:
-            '<p>A Corporate Pass request requires approval.</p><ul><li><strong>Request:</strong> ${number}</li><li><strong>Type:</strong> ${request_type}</li><li><strong>Requested For:</strong> ${requested_for}</li><li><strong>Entity UEN:</strong> ${entity_uen}</li><li><strong>Requested Role:</strong> ${corppass_role}</li></ul><p>Review and action the request here: ${URI_REF}</p>',
+            '<p>Your Corporate Pass request has been submitted for approval.</p><ul><li><strong>Request:</strong> ${number}</li><li><strong>Type:</strong> ${request_type}</li><li><strong>Requested For:</strong> ${requested_for}</li><li><strong>Entity UEN:</strong> ${entity_uen}</li><li><strong>Requested Role:</strong> ${corppass_role}</li></ul><p>Track status here: ${URI_REF}</p>',
     },
 })
 
@@ -64,7 +65,7 @@ export const fulfillmentTaskAssignedNotification = EmailNotification({
     recipientDetails: {
         recipientFields: ['assignment_group', 'assigned_to'],
         recipientGroups: [fulfillmentGroup],
-        sendToCreator: false,
+        sendToCreator: true,
     },
     emailContent: {
         subject: 'Fulfillment Task Created: ${number} (${task_type})',
@@ -87,7 +88,7 @@ export const awaitingUserActivationNotification = EmailNotification({
     },
     recipientDetails: {
         recipientFields: ['requested_for'],
-        sendToCreator: false,
+        sendToCreator: true,
     },
     emailContent: {
         subject: 'Action Required: Activate Your Corporate Pass (${number})',
@@ -111,7 +112,7 @@ export const pendingRoleAssignmentNotification = EmailNotification({
     recipientDetails: {
         recipientFields: ['assignment_group'],
         recipientGroups: [adminGroup],
-        sendToCreator: false,
+        sendToCreator: true,
     },
     emailContent: {
         subject: 'Admin Action Required: Assign Corporate Pass Role (${number})',

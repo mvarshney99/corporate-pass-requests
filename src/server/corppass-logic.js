@@ -27,6 +27,12 @@ export const TASK_TYPES = Object.freeze({
 
 const FIN_NRIC_REGEX = /^[STFGM]\d{7}[A-Z]$/
 
+const REQUEST_TYPE_LABELS = Object.freeze({
+    new: 'New',
+    change: 'Change',
+    terminate: 'Terminate',
+})
+
 /**
  * Normalizes a FIN/NRIC string by trimming whitespace and uppercasing.
  * @param {string | null | undefined} value
@@ -44,6 +50,32 @@ export function normalizeFinNric(value) {
 export function isValidFinNric(value) {
     const normalized = normalizeFinNric(value)
     return FIN_NRIC_REGEX.test(normalized)
+}
+
+/**
+ * Masks a FIN/NRIC so only the last 4 characters are visible (e.g., S1234567A -> *****567A).
+ * @param {string | null | undefined} value
+ * @returns {string}
+ */
+export function maskFinNricLast4(value) {
+    const normalized = normalizeFinNric(value)
+    if (normalized.length < 4) {
+        return '****'
+    }
+    const maskLength = Math.max(normalized.length - 4, 4)
+    return `${'*'.repeat(maskLength)}${normalized.slice(-4)}`
+}
+
+/**
+ * Builds a readable default short_description when none was entered on insert.
+ * @param {string} requestType
+ * @param {string | null | undefined} requestedForName
+ * @returns {string}
+ */
+export function buildDefaultShortDescription(requestType, requestedForName) {
+    const label = REQUEST_TYPE_LABELS[requestType] || 'New'
+    const cleanName = typeof requestedForName === 'string' ? requestedForName.trim() : ''
+    return cleanName ? `Corporate Pass ${label} Request - ${cleanName}` : `Corporate Pass ${label} Request`
 }
 
 /**
@@ -86,13 +118,14 @@ export function getTaskTypeForRequest(requestType) {
 
 /**
  * Determines whether a Corporate Pass role selection is required for the given request type and status.
+ * Required immediately for all New and Change requests (unless Rejected).
  * @param {string} requestType
  * @param {string} passStatus
  * @returns {boolean}
  */
 export function isRoleRequiredForTransition(requestType, passStatus) {
-    if (requestType === REQUEST_TYPES.TERMINATE) {
+    if (requestType === REQUEST_TYPES.TERMINATE || passStatus === PASS_STATUSES.REJECTED) {
         return false
     }
-    return passStatus !== PASS_STATUSES.OPEN && passStatus !== PASS_STATUSES.REJECTED
+    return true
 }

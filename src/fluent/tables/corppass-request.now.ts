@@ -1,4 +1,4 @@
-import { DateTimeColumn, ReferenceColumn, StringColumn, Table } from '@servicenow/sdk/core'
+import { DateTimeColumn, OverrideColumn, ReferenceColumn, StringColumn, Table } from '@servicenow/sdk/core'
 
 export const x_temp3_corppass_request = Table({
     name: 'x_temp3_corppass_request',
@@ -18,11 +18,16 @@ export const x_temp3_corppass_request = Table({
         numberOfDigits: 7,
     },
     schema: {
+        number: OverrideColumn({
+            baseTable: 'task',
+            readOnlyOption: 'display_read_only',
+        }),
         request_type: StringColumn({
             label: 'Request Type',
             maxLength: 40,
             mandatory: true,
             default: 'new',
+            dropdown: 'dropdown_without_none',
             choices: {
                 new: { label: 'New', sequence: 10 },
                 change: { label: 'Change', sequence: 20 },
@@ -30,10 +35,13 @@ export const x_temp3_corppass_request = Table({
             },
         }),
         pass_status: StringColumn({
-            label: 'Pass Status',
+            label: 'Status',
             maxLength: 40,
             mandatory: true,
             default: 'open',
+            dropdown: 'dropdown_without_none',
+            readOnly: true,
+            readOnlyOption: 'display_read_only',
             choices: {
                 open: { label: 'Open', sequence: 10 },
                 awaiting_approval: { label: 'Awaiting Approval', sequence: 20 },
@@ -48,11 +56,22 @@ export const x_temp3_corppass_request = Table({
             label: 'Requested For',
             referenceTable: 'sys_user',
             mandatory: true,
+            default: 'javascript:gs.getUserID()',
         }),
         fin_nric: StringColumn({
             label: 'FIN / NRIC',
             maxLength: 20,
-            mandatory: true,
+            mandatory: false,
+            attributes: {
+                no_audit: true,
+                no_text_index: true,
+            },
+        }),
+        fin_nric_masked: StringColumn({
+            label: 'FIN / NRIC (Masked)',
+            maxLength: 20,
+            readOnly: true,
+            readOnlyOption: 'display_read_only',
         }),
         entity_uen: StringColumn({
             label: 'Entity UEN',
@@ -61,6 +80,7 @@ export const x_temp3_corppass_request = Table({
         corppass_role: StringColumn({
             label: 'Corporate Pass Role',
             maxLength: 60,
+            dropdown: 'dropdown_with_none',
             choices: {
                 admin_user: { label: 'Corppass Admin', sequence: 10 },
                 approver_entity: { label: 'Approver', sequence: 20 },

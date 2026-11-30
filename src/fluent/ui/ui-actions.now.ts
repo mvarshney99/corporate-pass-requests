@@ -1,5 +1,5 @@
 import { UiAction } from '@servicenow/sdk/core'
-import { adminRole, requesterRole } from '../security/roles.now'
+import { adminRole, fulfillerRole, requesterRole } from '../security/roles.now'
 
 export const submitForApprovalAction = UiAction({
     $id: Now.ID['cpr_ui_action_submit'],
@@ -86,6 +86,32 @@ export const completeRoleAssignmentAction = UiAction({
         current.work_notes = 'Corporate Pass role assignment completed and request closed by ' + gs.getUserDisplayName() + '.';
         current.update();
         gs.addInfoMessage('Role assignment recorded and Corporate Pass Request closed.');
+        action.setRedirectURL(current);
+    `,
+})
+
+export const completeFulfillmentTaskAction = UiAction({
+    $id: Now.ID['cpr_ui_action_complete_task'],
+    name: 'Complete Fulfillment Task',
+    actionName: 'cpr_complete_fulfillment_task',
+    table: 'x_temp3_corppass_task',
+    active: true,
+    showInsert: false,
+    showUpdate: true,
+    hint: 'Close this fulfillment task as Complete and advance the parent Corporate Pass Request.',
+    condition: 'current.active == true',
+    roles: [fulfillerRole, adminRole],
+    order: 100,
+    form: {
+        showButton: true,
+        style: 'primary',
+    },
+    script: `
+        current.state = 3;
+        current.active = false;
+        current.work_notes = 'Fulfillment task completed by ' + gs.getUserDisplayName() + '.';
+        current.update();
+        gs.addInfoMessage('Fulfillment task closed complete and parent Corporate Pass Request updated.');
         action.setRedirectURL(current);
     `,
 })

@@ -73,7 +73,7 @@ export const testNewRequestAndFulfillmentTransition = Test(
             recordId: req.record_id,
             assert: 'record_validated',
             enforceSecurity: true,
-            fieldValues: 'fin_nric=S1234567A^pass_status=in_fulfillment',
+            fieldValues: 'fin_nric=S1234567A^fin_nric_masked=*****567A^pass_status=in_fulfillment',
         })
 
         const childTask = atf.server.recordInsert({
@@ -84,8 +84,17 @@ export const testNewRequestAndFulfillmentTransition = Test(
             fieldValues: {
                 parent: req.record_id,
                 short_description: 'Provision Corporate Pass ATF',
-                state: 2,
+                state: 1,
             },
+        })
+
+        atf.server.recordValidation({
+            $id: Now.ID['cpr_atf_step_validate_task_active'],
+            table: 'x_temp3_corppass_task',
+            recordId: childTask.record_id,
+            assert: 'record_validated',
+            enforceSecurity: true,
+            fieldValues: 'active=true^task_type=provision',
         })
 
         atf.server.recordUpdate({
@@ -214,7 +223,7 @@ export const testChangeAndTerminateTransitions = Test(
             recordId: termReq.record_id,
             assert: 'record_validated',
             enforceSecurity: true,
-            fieldValues: 'pass_status=complete^active=false',
+            fieldValues: 'pass_status=complete^active=false^fin_nric=^fin_nric_masked=*****334M',
         })
     }
 )

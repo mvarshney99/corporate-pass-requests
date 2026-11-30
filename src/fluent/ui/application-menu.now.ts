@@ -124,7 +124,7 @@ export const modDashboard = Record({
         title: 'Operations Dashboard',
         application: corppassMenu,
         link_type: 'DIRECT',
-        query: 'now/platform-analytics-workspace/dashboards',
+        query: 'now/platform-analytics-workspace/dashboards/params/edit/false/sys-id/17dbcbc444e348edbfd54bfd28fc5e15',
         roles: STAFF_AND_USER_ROLES,
         active: true,
         order: 700,

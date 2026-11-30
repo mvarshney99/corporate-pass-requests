@@ -87,8 +87,9 @@ export const finNricReadStaffAcl = Acl({
     operation: 'read',
     decisionType: 'allow',
     roles: [fulfillerRole, adminRole],
+    condition: 'active=true',
     adminOverrides: true,
-    description: 'Restrict raw FIN/NRIC read access to fulfillment and admin teams.',
+    description: 'Restrict raw FIN/NRIC read access to active requests for fulfillment and admin teams.',
 })
 
 export const finNricReadOwnerAcl = Acl({
@@ -101,9 +102,9 @@ export const finNricReadOwnerAcl = Acl({
     roles: [requesterRole],
     adminOverrides: true,
     script: `
-        answer = (current.requested_for == gs.getUserID() || current.opened_by == gs.getUserID());
+        answer = (current.requested_for == gs.getUserID() || current.opened_by == gs.getUserID()) && current.pass_status == 'open';
     `,
-    description: 'Allow requesters/beneficiaries to view FIN/NRIC on their own requests.',
+    description: 'Allow requesters/beneficiaries to view raw FIN/NRIC only while the request is Open.',
 })
 
 export const finNricWriteAdminAcl = Acl({
@@ -114,8 +115,9 @@ export const finNricWriteAdminAcl = Acl({
     operation: 'write',
     decisionType: 'allow',
     roles: [adminRole],
+    condition: 'active=true',
     adminOverrides: true,
-    description: 'Allow Corporate Pass admins to update FIN/NRIC.',
+    description: 'Allow Corporate Pass admins to update raw FIN/NRIC while request is active.',
 })
 
 export const finNricWriteOwnerAcl = Acl({

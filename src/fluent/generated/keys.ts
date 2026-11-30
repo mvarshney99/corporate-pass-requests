@@ -93,6 +93,10 @@ declare global {
                         table: 'sys_atf_step'
                         id: '420d10ef203149658f09764ef0f3c077'
                     }
+                    cpr_atf_step_validate_task_active: {
+                        table: 'sys_atf_step'
+                        id: 'e3293f2b6f35468cbc78a1ed0606833b'
+                    }
                     cpr_atf_step_validate_term_parent: {
                         table: 'sys_atf_step'
                         id: '63e42867a7c14e36a499c07fe4a3f70a'
@@ -112,6 +116,10 @@ declare global {
                     cpr_br_task_defaults: {
                         table: 'sys_script'
                         id: '00f1e10edfc0408b80ea9cc902e5362c'
+                    }
+                    cpr_br_task_sync_active: {
+                        table: 'sys_script'
+                        id: 'fc398f0bff8e4545bca53571a9677bc2'
                     }
                     cpr_br_validate_request: {
                         table: 'sys_script'
@@ -269,6 +277,22 @@ declare global {
                         table: 'sysevent_email_action'
                         id: '6ffec5b8537141e6a1b2198d948f297a'
                     }
+                    cpr_rel_approvals: {
+                        table: 'sys_ui_related_list_entry'
+                        id: '5478786e53e44db9917b2a40e93e80a0'
+                    }
+                    cpr_rel_documents: {
+                        table: 'sys_ui_related_list_entry'
+                        id: 'c000e5d1f3c142c29b56f968be552ab3'
+                    }
+                    cpr_rel_slas: {
+                        table: 'sys_ui_related_list_entry'
+                        id: '41b3859130454d108d4ae96353d5e165'
+                    }
+                    cpr_rel_tasks: {
+                        table: 'sys_ui_related_list_entry'
+                        id: '7568de3468f34baea493ef4fa560a235'
+                    }
                     cpr_req_create_acl: {
                         table: 'sys_security_acl'
                         id: '0508a010a028481ea3131da640849bbb'
@@ -300,6 +324,10 @@ declare global {
                     cpr_req_read_staff_acl: {
                         table: 'sys_security_acl'
                         id: '98d86e328adf4a2d945d445ade62652a'
+                    }
+                    cpr_req_related_list: {
+                        table: 'sys_ui_related_list'
+                        id: '63d45d3cbca240389eeedbc7aa4f7ad6'
                     }
                     cpr_req_write_admin_acl: {
                         table: 'sys_security_acl'
@@ -340,6 +368,10 @@ declare global {
                     cpr_ui_action_complete_roles: {
                         table: 'sys_ui_action'
                         id: 'a3cef6cf260f40fbae6195d5171070bc'
+                    }
+                    cpr_ui_action_complete_task: {
+                        table: 'sys_ui_action'
+                        id: 'a3372680b3034b899ab5d6e1412417c1'
                     }
                     cpr_ui_action_submit: {
                         table: 'sys_ui_action'
@@ -505,6 +537,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: '078dcf29787343eaa1be36ba54f782b3'
+                        key: {
+                            ui_policy: {
+                                id: '77ce80202330469c9bde8d698a6df1fc'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Lock core fields and hide raw FIN / NRIC once request is Complete or Rejected'
+                                }
+                            }
+                            field: 'fin_nric'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '0820ab3ce6c34f238a4cc193713f8af2'
+                        key: {
+                            document_key: 'e3293f2b6f35468cbc78a1ed0606833b'
+                            variable: '67400008676003007ba405225685efa4'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '08adcc11e5e24d3686fa4d9e1b8a138c'
                         key: {
@@ -537,6 +591,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '0a9ce5d1d4fd4695b7ad0c7366710202'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd60b72457123425c84c95029dd57bd6c'
+                                key: {
+                                    name: 'x_temp3_corppass_request'
+                                    caption: 'Corporate Pass Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'assignment_group'
+                            position: '11'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '0b01ffebac344a8aa76b0f0f823e0a5a'
                         key: {
@@ -560,6 +636,28 @@ declare global {
                             name: 'x_temp3_corppass_document'
                             element: 'verified_by'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '0df79db676fa4109bed0ffc41b92fe4e'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd60b72457123425c84c95029dd57bd6c'
+                                key: {
+                                    name: 'x_temp3_corppass_request'
+                                    caption: 'Corporate Pass Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'short_description'
+                            position: '14'
                         }
                     },
                     {
@@ -689,6 +787,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '15827369f1824bbbb72ccbac014c7b80'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd60b72457123425c84c95029dd57bd6c'
+                                key: {
+                                    name: 'x_temp3_corppass_request'
+                                    caption: 'Corporate Pass Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'entity_uen'
+                            position: '8'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '16019dbf580a4de4ad43e89316d8ad62'
                         key: {
@@ -782,8 +902,18 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '1a5a106ff18a4c63a712c737ea1ffeca'
+                        key: {
+                            name: 'x_temp3_corppass_request'
+                            element: 'fin_nric_masked'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_ui_policy'
                         id: '1c1a647823dd4226b0e69611337b1528'
+                        deleted: true
                         key: {
                             table: 'x_temp3_corppass_request'
                             short_description: 'Make Corporate Pass Role mandatory for New and Change requests'
@@ -855,6 +985,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '1ee9666842444b4286173bdb08c07013'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd60b72457123425c84c95029dd57bd6c'
@@ -1179,6 +1310,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '34a03302a99f4abea3ea44611cfbd0a8'
+                        key: {
+                            document_key: 'e3293f2b6f35468cbc78a1ed0606833b'
+                            variable: '52ed1e5b5360220002c6435723dc3421'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '352299a8fd294787a8f74715c23da7e8'
                         key: {
@@ -1223,6 +1362,19 @@ declare global {
                             value: 'rejected'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '35aa27aafb23474cb28727b00b77cc82'
+                        key: {
+                            sys_ui_action: 'a3372680b3034b899ab5d6e1412417c1'
+                            sys_user_role: {
+                                id: '7559bdccddae46d9acd4428a44ae28f6'
+                                key: {
+                                    name: 'x_temp3_corppass.fulfiller'
+                                }
+                            }
                         }
                     },
                     {
@@ -1305,6 +1457,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '3c58cdc3ae2847da86ae81e77640b1bd'
+                        key: {
+                            list_id: {
+                                id: '6ba283cfcd43451a82fd8dc7f09c6a03'
+                                key: {
+                                    name: 'x_temp3_corppass_request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'fin_nric_masked'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '3d9175967954468e9c2348ddaf42adc8'
                         key: {
@@ -1367,6 +1542,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '40e8a2a0fe02434a8ff1c1365ba05c44'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd60b72457123425c84c95029dd57bd6c'
+                                key: {
+                                    name: 'x_temp3_corppass_request'
+                                    caption: 'Corporate Pass Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'fin_nric_masked'
+                            position: '6'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '419591c3ebf7410298a4543d6ce8c2fd'
                         key: {
@@ -1398,6 +1595,20 @@ declare global {
                                     name: 'x_temp3_corppass.fulfiller'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '45aeacfdd6d14a9da50072f085c5fe48'
+                        key: {
+                            ui_policy: {
+                                id: '77ce80202330469c9bde8d698a6df1fc'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Lock core fields and hide raw FIN / NRIC once request is Complete or Rejected'
+                                }
+                            }
+                            field: 'request_type'
                         }
                     },
                     {
@@ -1442,6 +1653,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: '49ecf6654c3b4a7d8df5f9d981d431d2'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '540de279027646668e9be1ddf818a0b2'
@@ -1491,6 +1703,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary_override'
+                        id: '4b8bc958c2834cec882e7ae67c6e2381'
+                        key: {
+                            name: 'x_temp3_corppass_request'
+                            element: 'number'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '4b9eff41ddba499da741c8464d24c264'
                         key: {
@@ -1517,6 +1737,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: '51bb1d1cfc874109ac453cc1c4f22dd3'
+                        key: {
+                            ui_policy: {
+                                id: '77ce80202330469c9bde8d698a6df1fc'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Lock core fields and hide raw FIN / NRIC once request is Complete or Rejected'
+                                }
+                            }
+                            field: 'justification'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '52ebdb912cc84387a8bdee2145c4ddcb'
                         key: {
@@ -1527,6 +1761,7 @@ declare global {
                     {
                         table: 'sys_ui_policy'
                         id: '540de279027646668e9be1ddf818a0b2'
+                        deleted: true
                         key: {
                             table: 'x_temp3_corppass_request'
                             short_description: 'Make core fields read-only once request is Complete or Rejected'
@@ -1535,6 +1770,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '5433420dbc2f423692930b70b5580434'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd60b72457123425c84c95029dd57bd6c'
@@ -1552,6 +1788,28 @@ declare global {
                             }
                             element: 'corppass_role'
                             position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '54ecb1f5a6b847a2bfef1f3e57786db7'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd60b72457123425c84c95029dd57bd6c'
+                                key: {
+                                    name: 'x_temp3_corppass_request'
+                                    caption: 'Corporate Pass Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'justification'
+                            position: '15'
                         }
                     },
                     {
@@ -1595,6 +1853,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '59b6e8e3dcbd47b39f17e90835a3edf5'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd60b72457123425c84c95029dd57bd6c'
@@ -1797,6 +2056,28 @@ declare global {
                                     name: 'x_temp3_corppass.admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '5f7afa61ff924e5dbfafb3c77dbadae3'
+                        key: {
+                            document_key: 'e3293f2b6f35468cbc78a1ed0606833b'
+                            variable: 'cbddfa135320220002c6435723dc3415'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '5fa1b9f760b6418baa35124070a21449'
+                        key: {
+                            ui_policy: {
+                                id: '77ce80202330469c9bde8d698a6df1fc'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Lock core fields and hide raw FIN / NRIC once request is Complete or Rejected'
+                                }
+                            }
+                            field: 'entity_uen'
                         }
                     },
                     {
@@ -2083,6 +2364,28 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: '6df2d0626e784d599392af14a9908416'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd60b72457123425c84c95029dd57bd6c'
+                                key: {
+                                    name: 'x_temp3_corppass_request'
+                                    caption: 'Corporate Pass Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'corppass_role'
+                            position: '9'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: '6e04f6a3cd24454cb1056474674b5d31'
                         key: {
                             sys_ui_section: {
@@ -2134,11 +2437,27 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy'
+                        id: '7168636c96ff4d67a6296d2e54b56bef'
+                        key: {
+                            table: 'x_temp3_corppass_request'
+                            short_description: 'Hide Corporate Pass Role on Terminate; require it on New and Change'
+                        }
+                    },
+                    {
                         table: 'sys_number'
                         id: '725fd9bdeb8545d3a985af323332931e'
                         key: {
                             category: 'x_temp3_corppass_task'
                             prefix: 'CPT'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '7352839d870b4af78103c91bf8103ee5'
+                        key: {
+                            document_key: 'e3293f2b6f35468cbc78a1ed0606833b'
+                            variable: '6aad5a575360220002c6435723dc34b0'
                         }
                     },
                     {
@@ -2176,8 +2495,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '76065ae1a72c47de9d3006160e9f96cf'
+                        key: {
+                            document_key: 'e3293f2b6f35468cbc78a1ed0606833b'
+                            variable: 'ff6e125353a0220002c6435723dc3442'
+                        }
+                    },
+                    {
                         table: 'sys_ui_policy'
                         id: '764aeec3605d4870bb570fe94f34e62d'
+                        deleted: true
                         key: {
                             table: 'x_temp3_corppass_request'
                             short_description: 'Require Corporate Pass Role for New and Change requests; hide on Terminate'
@@ -2204,6 +2532,14 @@ declare global {
                                 }
                             }
                             element: 'task_type'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy'
+                        id: '77ce80202330469c9bde8d698a6df1fc'
+                        key: {
+                            table: 'x_temp3_corppass_request'
+                            short_description: 'Lock core fields and hide raw FIN / NRIC once request is Complete or Rejected'
                         }
                     },
                     {
@@ -2310,6 +2646,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: '7c95660c3ca743c199726cced125ae2e'
+                        key: {
+                            ui_policy: {
+                                id: '77ce80202330469c9bde8d698a6df1fc'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Lock core fields and hide raw FIN / NRIC once request is Complete or Rejected'
+                                }
+                            }
+                            field: 'pass_status'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '7e234e4b14e44abab89a156830abf031'
                         key: {
@@ -2397,8 +2747,39 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '826ee975e9774a94be3228bba5026f2d'
+                        key: {
+                            name: 'x_temp3_corppass_request'
+                            element: 'fin_nric_masked'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '83755da26cf74952ba5ff913241eeb9a'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd60b72457123425c84c95029dd57bd6c'
+                                key: {
+                                    name: 'x_temp3_corppass_request'
+                                    caption: 'Corporate Pass Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'approval'
+                            position: '10'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '839b79e2415b445583da7b9d347ca6d1'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd60b72457123425c84c95029dd57bd6c'
@@ -2463,7 +2844,30 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: '86af241ac7ec48058c919b7b6f749d26'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd60b72457123425c84c95029dd57bd6c'
+                                key: {
+                                    name: 'x_temp3_corppass_request'
+                                    caption: 'Corporate Pass Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '13'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: '8a4b31f45d584e0687aa6a11966dbc50'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd60b72457123425c84c95029dd57bd6c'
@@ -2535,6 +2939,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: '8e41f0af4a694c759f649eceded079eb'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '540de279027646668e9be1ddf818a0b2'
@@ -2549,6 +2954,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: '8fd836a08426457b8689704ad7214b8c'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '1c1a647823dd4226b0e69611337b1528'
@@ -2563,6 +2969,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: '913143d558914d46bdfd2df0eca97e2a'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '540de279027646668e9be1ddf818a0b2'
@@ -2875,6 +3282,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_element_mapping'
+                        id: 'a7b33f92aaf8475da4dd81a71ea74ed9'
+                        key: {
+                            id: 'e3293f2b6f35468cbc78a1ed0606833b'
+                            table: 'var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d'
+                            field: 'record_id'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'a7e40e225a6b47418e48de934eeb671d'
                         key: {
@@ -2956,6 +3372,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: 'ac5948d1b2794e24a3c3b055951363e1'
+                        key: {
+                            ui_policy: {
+                                id: '77ce80202330469c9bde8d698a6df1fc'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Lock core fields and hide raw FIN / NRIC once request is Complete or Rejected'
+                                }
+                            }
+                            field: 'corppass_role'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'acff36978740438ebf3a922d86ca607e'
                         key: {
@@ -2964,6 +3394,14 @@ declare global {
                             value: 'rejected'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy'
+                        id: 'ad3ead95f3e74123954b90f901743ef1'
+                        key: {
+                            table: 'x_temp3_corppass_request'
+                            short_description: 'Require raw FIN / NRIC while request is Open'
                         }
                     },
                     {
@@ -2980,6 +3418,28 @@ declare global {
                         key: {
                             name: 'x_temp3_corppass_document'
                             element: 'verified_on'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'afe9e1b90f3148a5b9ee0ba68405a165'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd60b72457123425c84c95029dd57bd6c'
+                                key: {
+                                    name: 'x_temp3_corppass_request'
+                                    caption: 'Corporate Pass Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '7'
                         }
                     },
                     {
@@ -3099,6 +3559,14 @@ declare global {
                         key: {
                             document_key: '262e5960846f4998979558941ac0311f'
                             variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary_override'
+                        id: 'b6715f275f4b4201aca9b3de80b2c61b'
+                        key: {
+                            name: 'x_temp3_corppass_task'
+                            element: 'number'
                         }
                     },
                     {
@@ -3237,6 +3705,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: 'c218f2d37e2f4f03953d2b5affd10959'
+                        key: {
+                            ui_policy: {
+                                id: '77ce80202330469c9bde8d698a6df1fc'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Lock core fields and hide raw FIN / NRIC once request is Complete or Rejected'
+                                }
+                            }
+                            field: 'short_description'
+                        }
+                    },
+                    {
                         table: 'sys_user_role'
                         id: 'c2f6131b72334df086a165b6e8ac8df1'
                         key: {
@@ -3277,6 +3759,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'c452f8f90fbf445db619a36c36fccd97'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd60b72457123425c84c95029dd57bd6c'
@@ -3347,6 +3830,28 @@ declare global {
                         key: {
                             document_key: '127a9d9dbd13458da6db6ab42406a60b'
                             variable: '46dbcb535320220002c6435723dc3409'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c713d3c274c64ed792ffeaa39d1136fb'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd60b72457123425c84c95029dd57bd6c'
+                                key: {
+                                    name: 'x_temp3_corppass_request'
+                                    caption: 'Corporate Pass Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'assigned_to'
+                            position: '12'
                         }
                     },
                     {
@@ -3523,6 +4028,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: 'd00c32d58ff7483f806083b732e0fe62'
+                        key: {
+                            ui_policy: {
+                                id: 'ad3ead95f3e74123954b90f901743ef1'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Require raw FIN / NRIC while request is Open'
+                                }
+                            }
+                            field: 'fin_nric'
+                        }
+                    },
+                    {
                         table: 'sys_atf_test_suite_test'
                         id: 'd06c0781d7894d37a25b56c09a1d1e81'
                         key: {
@@ -3544,6 +4063,20 @@ declare global {
                         key: {
                             name: 'x_temp3_corppass_task'
                             element: 'fulfillment_notes'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: 'd3f79ca4205448cbbf9b0f7e23015ca8'
+                        key: {
+                            ui_policy: {
+                                id: '77ce80202330469c9bde8d698a6df1fc'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Lock core fields and hide raw FIN / NRIC once request is Complete or Rejected'
+                                }
+                            }
+                            field: 'requested_for'
                         }
                     },
                     {
@@ -3650,6 +4183,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: 'd78f464a51c54be7bc969a6c3aaf0ffd'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '540de279027646668e9be1ddf818a0b2'
@@ -3737,6 +4271,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'd98880203bef455e94a535ced50667a5'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd60b72457123425c84c95029dd57bd6c'
@@ -3778,6 +4313,20 @@ declare global {
                         key: {
                             document_key: '834a016f5417479abe8501e689ed4927'
                             variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: 'da9e3846a5474e24b88feb637e2f471b'
+                        key: {
+                            ui_policy: {
+                                id: '7168636c96ff4d67a6296d2e54b56bef'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Hide Corporate Pass Role on Terminate; require it on New and Change'
+                                }
+                            }
+                            field: 'corppass_role'
                         }
                     },
                     {
@@ -3865,6 +4414,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: 'dfa76ba117204407abbfe8987394413f'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '540de279027646668e9be1ddf818a0b2'
@@ -3948,6 +4498,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: 'e30d94ad4e0a4164bb34e68dda69a4ea'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '540de279027646668e9be1ddf818a0b2'
@@ -3971,6 +4522,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: 'e4a710edcf78455484b90a3594eaaffc'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '540de279027646668e9be1ddf818a0b2'
@@ -4141,6 +4693,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: 'ef85d2b4000b4410b92b4664efce24d6'
+                        key: {
+                            sys_ui_action: 'a3372680b3034b899ab5d6e1412417c1'
+                            sys_user_role: {
+                                id: 'b72103c5bf184474985bb2aaafa006bd'
+                                key: {
+                                    name: 'x_temp3_corppass.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'f0888c1e6eb04c4aa0f4ed1b5692607e'
                         key: {
@@ -4182,8 +4747,32 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: 'f36f0749d1ce416497604c8de8b2905e'
+                        key: {
+                            list_id: {
+                                id: '2b1371ad6908435f8c2ee511ab9c043b'
+                                key: {
+                                    name: 'x_temp3_corppass_task'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'active'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'f4d0414227744b5d9dd8b8c72536f9a8'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd60b72457123425c84c95029dd57bd6c'
@@ -4284,6 +4873,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: 'fb5a3020a39a409f8642340837e25429'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '540de279027646668e9be1ddf818a0b2'
@@ -4340,6 +4930,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'fd5625c0035b4c7086cf13a9ea894abe'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'd60b72457123425c84c95029dd57bd6c'
@@ -4384,6 +4975,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: 'fd820dd58afb4bb2a37751a9f8fc12d5'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '764aeec3605d4870bb570fe94f34e62d'

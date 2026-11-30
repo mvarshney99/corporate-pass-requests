@@ -1,9 +1,11 @@
 import { UiPolicy } from '@servicenow/sdk/core'
 
+// Single conflict-free role visibility/mandatory policy:
+// Hidden and optional when Terminate; automatically visible and mandatory when New or Change.
 export const roleRequiredForNewAndChangePolicy = UiPolicy({
     $id: Now.ID['cpr_uip_role_visibility'],
     table: 'x_temp3_corppass_request',
-    shortDescription: 'Require Corporate Pass Role for New and Change requests; hide on Terminate',
+    shortDescription: 'Hide Corporate Pass Role on Terminate; require it on New and Change',
     active: true,
     global: true,
     onLoad: true,
@@ -20,20 +22,20 @@ export const roleRequiredForNewAndChangePolicy = UiPolicy({
     ],
 })
 
-export const roleMandatoryWhenNotTerminatePolicy = UiPolicy({
-    $id: Now.ID['cpr_uip_role_mandatory'],
+export const finNricMandatoryOnOpenPolicy = UiPolicy({
+    $id: Now.ID['cpr_uip_fin_nric_open'],
     table: 'x_temp3_corppass_request',
-    shortDescription: 'Make Corporate Pass Role mandatory for New and Change requests',
+    shortDescription: 'Require raw FIN / NRIC while request is Open',
     active: true,
     global: true,
     onLoad: true,
     reverseIfFalse: true,
-    conditions: 'request_type=new^ORrequest_type=change',
-    order: 110,
+    conditions: 'pass_status=open',
+    order: 120,
     actions: [
         {
-            field: 'corppass_role',
-            visible: true,
+            field: 'fin_nric',
+            visible: 'ignore',
             mandatory: true,
             readOnly: 'ignore',
         },
@@ -43,7 +45,7 @@ export const roleMandatoryWhenNotTerminatePolicy = UiPolicy({
 export const lockClosedRequestPolicy = UiPolicy({
     $id: Now.ID['cpr_uip_lock_closed'],
     table: 'x_temp3_corppass_request',
-    shortDescription: 'Make core fields read-only once request is Complete or Rejected',
+    shortDescription: 'Lock core fields and hide raw FIN / NRIC once request is Complete or Rejected',
     active: true,
     global: true,
     onLoad: true,
@@ -54,7 +56,7 @@ export const lockClosedRequestPolicy = UiPolicy({
         { field: 'request_type', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
         { field: 'pass_status', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
         { field: 'requested_for', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
-        { field: 'fin_nric', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
+        { field: 'fin_nric', readOnly: true, visible: false, mandatory: false },
         { field: 'entity_uen', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
         { field: 'corppass_role', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
         { field: 'justification', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
