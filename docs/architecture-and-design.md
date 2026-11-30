@@ -81,3 +81,16 @@ The user requested 5 core statuses (`Open`, `Awaiting Approval`, `Awaiting User 
 - **ATF Suite & Tests (`sys_atf_test_suite`, `sys_atf_test`):** Verified `Corporate Pass Requests Regression Suite` (`5bb297133c0b42d585432b8f692d98a9`, `active: true`) and all 3 active tests.
 - **Automated Suite Execution (`now-sdk cicd testsuite run`):** Blocked by instance configuration (`400: Scheduled test/suite execution is disabled` — `sys_properties` `sn_atf.schedule.enabled = false`). Outstanding action: run the suite manually from **All > Automated Test Framework > Suites** in the `demo1` UI, or enable `sn_atf.schedule.enabled = true` on `demo1` if remote CI/CD test execution is desired.
 
+## 9. v1.1 Deployment & Post-Deployment Validation (`0.1.0`)
+- **Date:** 2026-11-30
+- **Target Instance Alias:** `demo1` (`https://temuspteltddemo1.service-now.com`, Australia Patch 5)
+- **Version Installed:** `0.1.0` (`4bf0884be1c94249b4b9297758eeef19`)
+- **Flow Activation:** `1/1 succeeded`
+- **Rollback Context Sys ID:** `fc1688b6ebb85710552df603dad0cd87`
+- **Verified Metadata on `demo1`:**
+  - `sys_dictionary`: `request_type` (`choice=3`), `pass_status` (`column_label=Status`, `choice=3`), `corppass_role` (`choice=1`), `task_type` (`choice=3`), `fin_nric` (`attributes=no_audit=true,no_text_index=true`), `fin_nric_masked` (`FIN / NRIC (Masked)`).
+  - `sys_dictionary_override`: `number` on `x_temp3_corppass_request` and `x_temp3_corppass_task` (`read_only=true`, `read_only_option=display_read_only`).
+  - `sys_ui_related_list_entry`: `0: sysapproval_approver.sysapproval`, `1: x_temp3_corppass_task.parent`, `2: x_temp3_corppass_document.request`, `3: task_sla.task`.
+  - `sys_ui_policy`: 4 active policies (`cpr_uip_readonly_system_fields`, `cpr_uip_role_visibility`, `cpr_uip_fin_nric_open`, `cpr_uip_lock_closed`); duplicate `cpr_uip_role_mandatory` removed.
+  - `sysevent_email_action`: `Corporate Pass - Submitted for Approval` targets requester/creator only (`recipient_groups=""`), and all 6 notifications have `send_self=true`.
+
