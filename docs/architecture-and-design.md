@@ -106,5 +106,13 @@ The user requested 5 core statuses (`Open`, `Awaiting Approval`, `Awaiting User 
 - **Field ACL & Server-Side Immutability Enforcement (`src/fluent/security/acls.now.ts`, `src/server/corppass-logic.js`, `src/server/corppass-handlers.ts`):**
   - Restricted `cpr_req_fin_nric_write_admin_acl` condition to `pass_status=open`.
   - Added `getImmutableFieldViolation` (and unit tests) invoked in `validateRequestBeforeSave` to abort any update attempting to alter `request_type` or `fin_nric` once `previous.pass_status !== 'open'` (while permitting the automated post-closure wipe of `fin_nric` to `''` on `Complete`/`Rejected`).
+- **Deployment & Post-Deployment Validation on `demo1` (`0.1.1`):**
+  - **Version Installed:** `0.1.1` (`4bf0884be1c94249b4b9297758eeef19`)
+  - **Flow Activation:** `1/1 succeeded`
+  - **Rollback Context Sys ID:** `feb2dcfeebbc5710552df603dad0cd9a`
+  - **Verified Metadata on `demo1`:**
+    - `par_dashboard_widget`: `c62fb3f563be4dd1aad0a665662ca3b7` (`Active Corporate Pass Requests`) and `23d79bcfc0ee47d1b491000b2b3b7898` (`Supporting Documents Register`) both resolved to `component = 7ff373544303121093711347efb8f23c`.
+    - `sys_ui_policy` & `sys_ui_policy_action`: 4 active policies and 11 conflict-free actions verified; `pass_status`, `request_type`, and `fin_nric` locked after `pass_status != 'open'`.
+    - `sys_security_acl`: admin `x_temp3_corppass_request.fin_nric` write ACL (`b2c9d9de1c164e4f98f6e05026650eee`) updated to `condition = pass_status=open`.
 
 
