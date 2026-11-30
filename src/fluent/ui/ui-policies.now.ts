@@ -1,5 +1,21 @@
 import { UiPolicy } from '@servicenow/sdk/core'
 
+// Enforce read-only on Status and Masked FIN/NRIC via UI Policy (avoids Australia Patch 5 PRB2037003 on dictionary read_only_option).
+export const systemManagedFieldsReadOnlyPolicy = UiPolicy({
+    $id: Now.ID['cpr_uip_readonly_system_fields'],
+    table: 'x_temp3_corppass_request',
+    shortDescription: 'Keep Status and Masked FIN/NRIC read-only on form',
+    active: true,
+    global: true,
+    onLoad: true,
+    reverseIfFalse: false,
+    order: 50,
+    actions: [
+        { field: 'pass_status', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
+        { field: 'fin_nric_masked', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
+    ],
+})
+
 // Single conflict-free role visibility/mandatory policy:
 // Hidden and optional when Terminate; automatically visible and mandatory when New or Change.
 export const roleRequiredForNewAndChangePolicy = UiPolicy({

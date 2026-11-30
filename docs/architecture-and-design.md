@@ -45,7 +45,7 @@ The user requested 5 core statuses (`Open`, `Awaiting Approval`, `Awaiting User 
   - Raw `fin_nric` is excluded from all `List` views, `Dashboard` widgets, and `EmailNotification` payloads
 
 ## 5.1. v1.1 UX & Workflow Improvements
-- Read-only `number` (`OverrideColumn` `display_read_only`) on Requests and Tasks, and read-only `pass_status` (relabelled **`Status`**) on the form.
+- Read-only `number` (`OverrideColumn` `display_read_only`) on Requests and Tasks, and read-only `pass_status` (relabelled **`Status`**) and `fin_nric_masked` enforced via UI Policy (`cpr_uip_readonly_system_fields`) rather than dictionary `read_only_option` to avoid Australia Patch 5 platform bug `PRB2037003` (`collisionDetector` NPE).
 - Choice dropdowns (`dropdown_without_none` / `dropdown_with_none`) with display labels on Request Type, Status, Corporate Pass Role, Task Type, Document Type, and Verification Status.
 - Single conflict-free UI Policy enforcing `corppass_role` visibility and mandatory behavior for `New`/`Change` requests (plus server-side validation).
 - Approval Flow uses `trigger_strategy: 'once'` (preventing duplicate approval records/emails) and sets `active: true, state: 1` explicitly on child fulfillment tasks.

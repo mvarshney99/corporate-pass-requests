@@ -40,8 +40,6 @@ export const x_temp3_corppass_request = Table({
             mandatory: true,
             default: 'open',
             dropdown: 'dropdown_without_none',
-            readOnly: true,
-            readOnlyOption: 'display_read_only',
             choices: {
                 open: { label: 'Open', sequence: 10 },
                 awaiting_approval: { label: 'Awaiting Approval', sequence: 20 },
@@ -70,8 +68,6 @@ export const x_temp3_corppass_request = Table({
         fin_nric_masked: StringColumn({
             label: 'FIN / NRIC (Masked)',
             maxLength: 20,
-            readOnly: true,
-            readOnlyOption: 'display_read_only',
         }),
         entity_uen: StringColumn({
             label: 'Entity UEN',

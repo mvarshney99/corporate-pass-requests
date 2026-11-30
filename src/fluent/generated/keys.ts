@@ -2329,6 +2329,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: '6af218fabd234c12b782c5da79dcfc4e'
+                        key: {
+                            ui_policy: {
+                                id: '917b9cf5b77f4a778d21dc5c65eed4ee'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Keep Status and Masked FIN/NRIC read-only on form'
+                                }
+                            }
+                            field: 'fin_nric_masked'
+                        }
+                    },
+                    {
                         table: 'sys_ui_list'
                         id: '6ba283cfcd43451a82fd8dc7f09c6a03'
                         key: {
@@ -2982,6 +2996,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy'
+                        id: '917b9cf5b77f4a778d21dc5c65eed4ee'
+                        key: {
+                            table: 'x_temp3_corppass_request'
+                            short_description: 'Keep Status and Masked FIN/NRIC read-only on form'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '91ed607e8d314a9280f0f4127cb565ae'
                         key: {
@@ -3263,6 +3285,20 @@ declare global {
                                     name: 'x_temp3_corppass.fulfiller'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: 'a4f001b18de04078a8cf05368a9003dc'
+                        key: {
+                            ui_policy: {
+                                id: '917b9cf5b77f4a778d21dc5c65eed4ee'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Keep Status and Masked FIN/NRIC read-only on form'
+                                }
+                            }
+                            field: 'pass_status'
                         }
                     },
                     {
