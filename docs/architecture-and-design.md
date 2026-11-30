@@ -94,3 +94,17 @@ The user requested 5 core statuses (`Open`, `Awaiting Approval`, `Awaiting User 
   - `sys_ui_policy`: 4 active policies (`cpr_uip_readonly_system_fields`, `cpr_uip_role_visibility`, `cpr_uip_fin_nric_open`, `cpr_uip_lock_closed`); duplicate `cpr_uip_role_mandatory` removed.
   - `sysevent_email_action`: `Corporate Pass - Submitted for Approval` targets requester/creator only (`recipient_groups=""`), and all 6 notifications have `send_self=true`.
 
+## 10. v1.1.1 Dashboard List Widget & Post-Submission Immutability Fixes (`0.1.1`)
+- **Dashboard List Component Resolution (`src/fluent/dashboards/corppass-dashboard.now.ts`):**
+  - `@servicenow/sdk@4.14.3` (`dashboard-component-resolver.js`) resolves `'list'` -> `7ff373544303121093711347efb8f23c` and does not recognize `'list-simple'`, which left literal `"list-simple"` in `par_dashboard_widget.component` and caused `"Unknown error occurred"` at runtime.
+  - Switched both `Active Corporate Pass Requests` (`cpr_w_list_active_requests`) and `Supporting Documents Register` (`cpr_w_audit_docs_list`) to `component: 'list'` with OOB `dataSources`, `metrics`, `headerTitle`, `table`, `columns`, `columnLimit`, `limit`, and `filterConfigurations` properties matching Platform Analytics List (`7ff373544303121093711347efb8f23c`).
+- **UI Policy Conflict Fix & Post-Submission Field Locking (`src/fluent/ui/ui-policies.now.ts`):**
+  - Removed overlapping `readOnly` actions on `pass_status`, `request_type`, and `fin_nric` from `cpr_uip_lock_closed` (`order: 200`, `reverseIfFalse: true`), whose false-branch reversal previously unlocked those fields whenever `pass_status` was not `complete`/`rejected`.
+  - `cpr_uip_readonly_system_fields` (`order: 50`) exclusively keeps `pass_status` (`Status`) and `fin_nric_masked` read-only.
+  - `cpr_uip_fin_nric_open` (`order: 120`, `conditions: 'pass_status=open'`, `reverseIfFalse: true`) allows editing `request_type` and `fin_nric` while `Open` and automatically locks both read-only once submitted for approval (`pass_status != 'open'`).
+  - `cpr_uip_lock_closed` (`order: 200`) hides raw `fin_nric` (`visible: false`) and locks the remaining form fields on `Complete`/`Rejected`.
+- **Field ACL & Server-Side Immutability Enforcement (`src/fluent/security/acls.now.ts`, `src/server/corppass-logic.js`, `src/server/corppass-handlers.ts`):**
+  - Restricted `cpr_req_fin_nric_write_admin_acl` condition to `pass_status=open`.
+  - Added `getImmutableFieldViolation` (and unit tests) invoked in `validateRequestBeforeSave` to abort any update attempting to alter `request_type` or `fin_nric` once `previous.pass_status !== 'open'` (while permitting the automated post-closure wipe of `fin_nric` to `''` on `Complete`/`Rejected`).
+
+

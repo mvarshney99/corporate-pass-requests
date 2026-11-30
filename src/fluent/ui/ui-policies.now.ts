@@ -41,7 +41,7 @@ export const roleRequiredForNewAndChangePolicy = UiPolicy({
 export const finNricMandatoryOnOpenPolicy = UiPolicy({
     $id: Now.ID['cpr_uip_fin_nric_open'],
     table: 'x_temp3_corppass_request',
-    shortDescription: 'Require raw FIN / NRIC while request is Open',
+    shortDescription: 'Allow Request Type and FIN / NRIC editing while Open; lock after submission',
     active: true,
     global: true,
     onLoad: true,
@@ -53,7 +53,13 @@ export const finNricMandatoryOnOpenPolicy = UiPolicy({
             field: 'fin_nric',
             visible: 'ignore',
             mandatory: true,
-            readOnly: 'ignore',
+            readOnly: false,
+        },
+        {
+            field: 'request_type',
+            visible: 'ignore',
+            mandatory: 'ignore',
+            readOnly: false,
         },
     ],
 })
@@ -69,10 +75,8 @@ export const lockClosedRequestPolicy = UiPolicy({
     conditions: 'pass_status=complete^ORpass_status=rejected',
     order: 200,
     actions: [
-        { field: 'request_type', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
-        { field: 'pass_status', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
         { field: 'requested_for', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
-        { field: 'fin_nric', readOnly: true, visible: false, mandatory: false },
+        { field: 'fin_nric', readOnly: 'ignore', visible: false, mandatory: 'ignore' },
         { field: 'entity_uen', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
         { field: 'corppass_role', readOnly: true, visible: 'ignore', mandatory: 'ignore' },
         { field: 'justification', readOnly: true, visible: 'ignore', mandatory: 'ignore' },

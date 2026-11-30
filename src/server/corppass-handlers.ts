@@ -1,6 +1,7 @@
 import { GlideDateTime, GlideRecord, gs } from '@servicenow/glide'
 import {
     buildDefaultShortDescription,
+    getImmutableFieldViolation,
     getNextStatusAfterFulfillment,
     getTaskTypeForRequest,
     isRoleRequiredForTransition,
@@ -19,10 +20,26 @@ const CLOSED_TASK_STATES = ['3', '4', '7']
  */
 export function validateRequestBeforeSave(
     current: GlideRecord<'x_temp3_corppass_request'>,
-    _previous: GlideRecord<'x_temp3_corppass_request'>
+    previous: GlideRecord<'x_temp3_corppass_request'>
 ): void {
     const requestType = current.getValue('request_type') || 'new'
     const passStatus = current.getValue('pass_status') || PASS_STATUSES.OPEN
+
+    if (!current.isNewRecord() && previous) {
+        const violation = getImmutableFieldViolation({
+            previousStatus: previous.getValue('pass_status'),
+            currentStatus: passStatus,
+            previousRequestType: previous.getValue('request_type'),
+            currentRequestType: requestType,
+            previousFinNric: previous.getValue('fin_nric'),
+            currentFinNric: current.getValue('fin_nric'),
+        })
+        if (violation) {
+            gs.addErrorMessage(violation)
+            current.setAbortAction(true)
+            return
+        }
+    }
 
     if (!current.getValue('short_description')) {
         const requestedForDisplay = current.getDisplayValue('requested_for')

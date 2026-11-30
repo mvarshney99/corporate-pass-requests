@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
     buildDefaultShortDescription,
+    getImmutableFieldViolation,
     getNextStatusAfterFulfillment,
     getTaskTypeForRequest,
     isRoleRequiredForTransition,
@@ -61,4 +62,82 @@ test('isRoleRequiredForTransition enforces Corporate Pass role for New and Chang
     assert.equal(isRoleRequiredForTransition(REQUEST_TYPES.CHANGE, PASS_STATUSES.OPEN), true)
     assert.equal(isRoleRequiredForTransition(REQUEST_TYPES.TERMINATE, PASS_STATUSES.OPEN), false)
     assert.equal(isRoleRequiredForTransition(REQUEST_TYPES.NEW, PASS_STATUSES.REJECTED), false)
+})
+
+test('getImmutableFieldViolation locks request_type and fin_nric after submission while permitting closure wipe', () => {
+    // Editable while Open (including transition from Open to Awaiting Approval)
+    assert.equal(
+        getImmutableFieldViolation({
+            previousStatus: PASS_STATUSES.OPEN,
+            currentStatus: PASS_STATUSES.AWAITING_APPROVAL,
+            previousRequestType: REQUEST_TYPES.NEW,
+            currentRequestType: REQUEST_TYPES.CHANGE,
+            previousFinNric: 'S1234567A',
+            currentFinNric: 'S7654321Z',
+        }),
+        null
+    )
+
+    // Unchanged request_type and fin_nric allowed during downstream updates
+    assert.equal(
+        getImmutableFieldViolation({
+            previousStatus: PASS_STATUSES.AWAITING_USER_ACTIVATION,
+            currentStatus: PASS_STATUSES.PENDING_ROLE_ASSIGNMENT,
+            previousRequestType: REQUEST_TYPES.NEW,
+            currentRequestType: REQUEST_TYPES.NEW,
+            previousFinNric: 'S1234567A',
+            currentFinNric: ' s1234567a ',
+        }),
+        null
+    )
+
+    // Blocks request_type change after submission
+    assert.match(
+        getImmutableFieldViolation({
+            previousStatus: PASS_STATUSES.AWAITING_APPROVAL,
+            currentStatus: PASS_STATUSES.AWAITING_APPROVAL,
+            previousRequestType: REQUEST_TYPES.NEW,
+            currentRequestType: REQUEST_TYPES.TERMINATE,
+            previousFinNric: 'S1234567A',
+            currentFinNric: 'S1234567A',
+        }) || '',
+        /Request Type cannot be modified/
+    )
+
+    // Blocks fin_nric change after submission in non-closing states
+    assert.match(
+        getImmutableFieldViolation({
+            previousStatus: PASS_STATUSES.IN_FULFILLMENT,
+            currentStatus: PASS_STATUSES.IN_FULFILLMENT,
+            previousRequestType: REQUEST_TYPES.NEW,
+            currentRequestType: REQUEST_TYPES.NEW,
+            previousFinNric: 'S1234567A',
+            currentFinNric: 'G9876543M',
+        }) || '',
+        /FIN \/ NRIC cannot be modified/
+    )
+
+    // Allows wiping fin_nric to empty string when closing (Complete or Rejected)
+    assert.equal(
+        getImmutableFieldViolation({
+            previousStatus: PASS_STATUSES.PENDING_ROLE_ASSIGNMENT,
+            currentStatus: PASS_STATUSES.COMPLETE,
+            previousRequestType: REQUEST_TYPES.NEW,
+            currentRequestType: REQUEST_TYPES.NEW,
+            previousFinNric: 'S1234567A',
+            currentFinNric: '',
+        }),
+        null
+    )
+    assert.equal(
+        getImmutableFieldViolation({
+            previousStatus: PASS_STATUSES.AWAITING_APPROVAL,
+            currentStatus: PASS_STATUSES.REJECTED,
+            previousRequestType: REQUEST_TYPES.NEW,
+            currentRequestType: REQUEST_TYPES.NEW,
+            previousFinNric: 'S1234567A',
+            currentFinNric: '',
+        }),
+        null
+    )
 })

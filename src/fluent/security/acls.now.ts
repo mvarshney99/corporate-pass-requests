@@ -115,9 +115,9 @@ export const finNricWriteAdminAcl = Acl({
     operation: 'write',
     decisionType: 'allow',
     roles: [adminRole],
-    condition: 'active=true',
+    condition: 'pass_status=open',
     adminOverrides: true,
-    description: 'Allow Corporate Pass admins to update raw FIN/NRIC while request is active.',
+    description: 'Allow Corporate Pass admins to update raw FIN/NRIC only while request is Open.',
 })
 
 export const finNricWriteOwnerAcl = Acl({

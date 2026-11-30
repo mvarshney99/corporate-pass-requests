@@ -129,3 +129,39 @@ export function isRoleRequiredForTransition(requestType, passStatus) {
     }
     return true
 }
+
+/**
+ * Enforces immutability of request_type and fin_nric once a request has been submitted
+ * for approval (previousStatus !== 'open'), permitting only automatic FIN/NRIC wipe on closure.
+ * @param {{
+ *   previousStatus?: string | null,
+ *   currentStatus?: string | null,
+ *   previousRequestType?: string | null,
+ *   currentRequestType?: string | null,
+ *   previousFinNric?: string | null,
+ *   currentFinNric?: string | null,
+ * }} params
+ * @returns {string | null}
+ */
+export function getImmutableFieldViolation({
+    previousStatus,
+    currentStatus,
+    previousRequestType,
+    currentRequestType,
+    previousFinNric,
+    currentFinNric,
+}) {
+    if (!previousStatus || previousStatus === PASS_STATUSES.OPEN) {
+        return null
+    }
+    if (currentRequestType !== previousRequestType) {
+        return 'Request Type cannot be modified after the request has been submitted for approval.'
+    }
+    const isClosing = currentStatus === PASS_STATUSES.COMPLETE || currentStatus === PASS_STATUSES.REJECTED
+    const prevFin = normalizeFinNric(previousFinNric)
+    const currFin = normalizeFinNric(currentFinNric)
+    if (currFin !== prevFin && !(isClosing && currFin === '')) {
+        return 'FIN / NRIC cannot be modified after the request has been submitted for approval.'
+    }
+    return null
+}

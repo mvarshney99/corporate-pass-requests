@@ -1354,6 +1354,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: '3597a3d317674a258f5abe2baecb7c28'
+                        key: {
+                            ui_policy: {
+                                id: '551efbddcebc4168ad106dc3d8b7a411'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Allow Request Type and FIN / NRIC editing while Open; lock after submission'
+                                }
+                            }
+                            field: 'request_type'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '3599dd8eef8e4bd6ae25a06ccef1e9f0'
                         key: {
@@ -1600,6 +1614,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: '45aeacfdd6d14a9da50072f085c5fe48'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '77ce80202330469c9bde8d698a6df1fc'
@@ -1810,6 +1825,14 @@ declare global {
                             }
                             element: 'justification'
                             position: '15'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy'
+                        id: '551efbddcebc4168ad106dc3d8b7a411'
+                        key: {
+                            table: 'x_temp3_corppass_request'
+                            short_description: 'Allow Request Type and FIN / NRIC editing while Open; lock after submission'
                         }
                     },
                     {
@@ -2662,6 +2685,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: '7c95660c3ca743c199726cced125ae2e'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '77ce80202330469c9bde8d698a6df1fc'
@@ -2731,6 +2755,20 @@ declare global {
                             user: 'NULL'
                             group: 'NULL'
                             role: 'x_temp3_corppass.fulfiller'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '805aafbf55d34a21af416d247c56fc0c'
+                        key: {
+                            ui_policy: {
+                                id: '551efbddcebc4168ad106dc3d8b7a411'
+                                key: {
+                                    table: 'x_temp3_corppass_request'
+                                    short_description: 'Allow Request Type and FIN / NRIC editing while Open; lock after submission'
+                                }
+                            }
+                            field: 'fin_nric'
                         }
                     },
                     {
@@ -3435,6 +3473,7 @@ declare global {
                     {
                         table: 'sys_ui_policy'
                         id: 'ad3ead95f3e74123954b90f901743ef1'
+                        deleted: true
                         key: {
                             table: 'x_temp3_corppass_request'
                             short_description: 'Require raw FIN / NRIC while request is Open'
@@ -4066,6 +4105,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: 'd00c32d58ff7483f806083b732e0fe62'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: 'ad3ead95f3e74123954b90f901743ef1'
