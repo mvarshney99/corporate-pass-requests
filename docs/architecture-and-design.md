@@ -44,6 +44,30 @@ The user requested 5 core statuses (`Open`, `Awaiting Approval`, `Awaiting User 
   - **Planned v1.1:** Last-4-character masking display field (`S****567A`)
 
 ## 6. Verification & Build Checklist
-- Off-platform unit tests (`npm run test:unit`) validate pure logic in `src/server/corppass-logic.js`.
-- `npm run build -- --errorOnConflict` and `npm run build:ci` verify Fluent types and `src/fluent/generated/keys.ts`.
+- Off-platform unit tests (`npm run test:unit`) validate pure logic in `src/server/corppass-logic.js`: **5/5 passed**.
+- `npm run build -- --errorOnConflict` and `npm run build:ci` (`--frozenKeys --errorOnConflict`) verify Fluent types and `src/fluent/generated/keys.ts`: **passed** (`233` files generated under `dist/`, `223` XML files under `dist/app/update/`).
 - Scoped ATF `Test` & `TestSuite` verify validation and New/Change/Terminate transitions on target instance post-deploy.
+
+## 7. Deployment Details (Phase 6)
+- **Date:** 2026-11-30
+- **Target Instance Alias:** `demo1` (`https://temuspteltddemo1.service-now.com`, Australia Patch 5)
+- **Application Scope / Sys ID:** `x_temp3_corppass` / `4bf0884be1c94249b4b9297758eeef19` (`version: 0.0.1`)
+- **Command Executed:** `./node_modules/.bin/now-sdk install --auth demo1`
+- **Flow Activation:** `1/1 succeeded` (`Corporate Pass Approval and Fulfillment`)
+- **Rollback Context Sys ID:** `2a93bb26ebbc1710552df603dad0cd62`
+
+## 8. Post-Deployment Validation Results (Phase 7)
+- **Application (`sys_app`):** Verified (`4bf0884be1c94249b4b9297758eeef19`, `scope: x_temp3_corppass`, `version: 0.0.1`)
+- **Tables (`sys_db_object`):** Verified all 3 active tables:
+  - `x_temp3_corppass_request` (`2b933366ebbc1710552df603dad0cd2c`)
+  - `x_temp3_corppass_task` (`4393bf26ebbc1710552df603dad0cd28`)
+  - `x_temp3_corppass_document` (`0793ff26ebbc1710552df603dad0cd0e`)
+- **Seeded Groups (`sys_user_group`):** Verified all 3 active groups:
+  - `Corporate Pass Approvers` (`0d2d4b6f26eb4174b40c6d5e8cfdc2e8`)
+  - `Corporate Pass Fulfillment Team` (`2581076634d04561b3e2db28d04571c6`)
+  - `Corporate Pass Admin Team` (`81819889c10043c297b40de129eca7ad`)
+- **Flow (`sys_hub_flow`):** Verified `Corporate Pass Approval and Fulfillment` (`7a1dc62276814563a6c90a802d224a42`, `active: true`, `status: published`)
+- **Dashboard (`par_dashboard`):** Verified `Corporate Pass Requests Dashboard` (`17dbcbc444e348edbfd54bfd28fc5e15`, `active: true`)
+- **ATF Suite & Tests (`sys_atf_test_suite`, `sys_atf_test`):** Verified `Corporate Pass Requests Regression Suite` (`5bb297133c0b42d585432b8f692d98a9`, `active: true`) and all 3 active tests.
+- **Automated Suite Execution (`now-sdk cicd testsuite run`):** Blocked by instance configuration (`400: Scheduled test/suite execution is disabled` — `sys_properties` `sn_atf.schedule.enabled = false`). Outstanding action: run the suite manually from **All > Automated Test Framework > Suites** in the `demo1` UI, or enable `sn_atf.schedule.enabled = true` on `demo1` if remote CI/CD test execution is desired.
+
