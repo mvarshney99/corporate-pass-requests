@@ -1,0 +1,383 @@
+import { Dashboard } from '@servicenow/sdk/core'
+
+// PII Safeguard: Dashboard widgets and list-simple columns never expose fin_nric.
+
+export const corppassDashboard = Dashboard({
+    $id: Now.ID['cpr_dashboard_main'],
+    name: 'Corporate Pass Requests Dashboard',
+    description: 'Centralized monitoring dashboard for Corporate Pass New, Change, and Terminate requests and audit compliance.',
+    active: true,
+    permissions: [
+        {
+            $id: Now.ID['cpr_dash_perm_admin'],
+            role: 'x_temp3_corppass.admin',
+            canRead: true,
+            canWrite: true,
+            canShare: true,
+            owner: true,
+        },
+        {
+            $id: Now.ID['cpr_dash_perm_approver'],
+            role: 'x_temp3_corppass.approver',
+            canRead: true,
+        },
+        {
+            $id: Now.ID['cpr_dash_perm_fulfiller'],
+            role: 'x_temp3_corppass.fulfiller',
+            canRead: true,
+        },
+        {
+            $id: Now.ID['cpr_dash_perm_auditor'],
+            role: 'x_temp3_corppass.auditor',
+            canRead: true,
+        },
+    ],
+    tabs: [
+        {
+            $id: Now.ID['cpr_dash_tab_operations'],
+            name: 'Operations Overview',
+            widgets: [
+                {
+                    $id: Now.ID['cpr_w_kpi_active'],
+                    name: 'Active Requests',
+                    component: 'single-score',
+                    position: { x: 0, y: 0 },
+                    width: 8,
+                    height: 7,
+                    componentProps: {
+                        headerTitle: 'Active Requests',
+                        showHeader: true,
+                        showBorder: true,
+                        showZero: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: 'x_temp3_corppass_request',
+                                filterQuery: 'active=true',
+                                id: 'ds_active',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_active', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                },
+                {
+                    $id: Now.ID['cpr_w_kpi_awaiting_approval'],
+                    name: 'Awaiting Approval',
+                    component: 'single-score',
+                    position: { x: 8, y: 0 },
+                    width: 8,
+                    height: 7,
+                    componentProps: {
+                        headerTitle: 'Awaiting Approval',
+                        showHeader: true,
+                        showBorder: true,
+                        showZero: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: 'x_temp3_corppass_request',
+                                filterQuery: 'pass_status=awaiting_approval',
+                                id: 'ds_approval',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_approval', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                },
+                {
+                    $id: Now.ID['cpr_w_kpi_in_fulfillment'],
+                    name: 'In Fulfillment',
+                    component: 'single-score',
+                    position: { x: 16, y: 0 },
+                    width: 8,
+                    height: 7,
+                    componentProps: {
+                        headerTitle: 'In Fulfillment',
+                        showHeader: true,
+                        showBorder: true,
+                        showZero: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: 'x_temp3_corppass_request',
+                                filterQuery: 'pass_status=in_fulfillment',
+                                id: 'ds_fulfillment',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_fulfillment', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                },
+                {
+                    $id: Now.ID['cpr_w_kpi_awaiting_activation'],
+                    name: 'Awaiting User Activation',
+                    component: 'single-score',
+                    position: { x: 24, y: 0 },
+                    width: 8,
+                    height: 7,
+                    componentProps: {
+                        headerTitle: 'Awaiting Activation',
+                        showHeader: true,
+                        showBorder: true,
+                        showZero: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: 'x_temp3_corppass_request',
+                                filterQuery: 'pass_status=awaiting_user_activation',
+                                id: 'ds_activation',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_activation', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                },
+                {
+                    $id: Now.ID['cpr_w_kpi_pending_roles'],
+                    name: 'Pending Role Assignment',
+                    component: 'single-score',
+                    position: { x: 32, y: 0 },
+                    width: 8,
+                    height: 7,
+                    componentProps: {
+                        headerTitle: 'Pending Roles',
+                        showHeader: true,
+                        showBorder: true,
+                        showZero: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: 'x_temp3_corppass_request',
+                                filterQuery: 'pass_status=pending_role_assignment',
+                                id: 'ds_roles',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_roles', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                },
+                {
+                    $id: Now.ID['cpr_w_kpi_complete'],
+                    name: 'Completed Requests',
+                    component: 'single-score',
+                    position: { x: 40, y: 0 },
+                    width: 8,
+                    height: 7,
+                    componentProps: {
+                        headerTitle: 'Completed',
+                        showHeader: true,
+                        showBorder: true,
+                        showZero: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: 'x_temp3_corppass_request',
+                                filterQuery: 'pass_status=complete',
+                                id: 'ds_complete',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_complete', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                },
+                {
+                    $id: Now.ID['cpr_w_chart_by_type'],
+                    name: 'Requests by Type',
+                    component: 'donut',
+                    position: { x: 0, y: 7 },
+                    width: 16,
+                    height: 14,
+                    componentProps: {
+                        headerTitle: 'Requests by Type (New / Change / Terminate)',
+                        showHeader: true,
+                        showBorder: true,
+                        showLegend: true,
+                        showDataLabels: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: 'x_temp3_corppass_request',
+                                filterQuery: '',
+                                id: 'ds_by_type',
+                            },
+                        ],
+                        groupBy: [
+                            {
+                                groupBy: [{ dataSource: 'ds_by_type', groupByField: 'request_type', isChoice: true }],
+                                maxNumberOfGroups: 'ALL',
+                                sortBy: 'value',
+                                sortByOrder: 'desc',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_by_type', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                },
+                {
+                    $id: Now.ID['cpr_w_chart_by_status'],
+                    name: 'Requests by Status',
+                    component: 'vertical-bar',
+                    position: { x: 16, y: 7 },
+                    width: 16,
+                    height: 14,
+                    componentProps: {
+                        headerTitle: 'Requests by Workflow Status',
+                        showHeader: true,
+                        showBorder: true,
+                        showDataLabels: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: 'x_temp3_corppass_request',
+                                filterQuery: '',
+                                id: 'ds_by_status',
+                            },
+                        ],
+                        groupBy: [
+                            {
+                                groupBy: [{ dataSource: 'ds_by_status', groupByField: 'pass_status', isChoice: true }],
+                                maxNumberOfGroups: 'ALL',
+                                sortBy: 'value',
+                                sortByOrder: 'desc',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_by_status', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                },
+                {
+                    $id: Now.ID['cpr_w_chart_tasks_by_state'],
+                    name: 'Fulfillment Tasks by State',
+                    component: 'vertical-bar',
+                    position: { x: 32, y: 7 },
+                    width: 16,
+                    height: 14,
+                    componentProps: {
+                        headerTitle: 'Fulfillment Child Tasks by State',
+                        showHeader: true,
+                        showBorder: true,
+                        showDataLabels: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: 'x_temp3_corppass_task',
+                                filterQuery: '',
+                                id: 'ds_tasks',
+                            },
+                        ],
+                        groupBy: [
+                            {
+                                groupBy: [{ dataSource: 'ds_tasks', groupByField: 'state', isChoice: true }],
+                                maxNumberOfGroups: 'ALL',
+                                sortBy: 'value',
+                                sortByOrder: 'desc',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_tasks', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                },
+                {
+                    $id: Now.ID['cpr_w_list_active_requests'],
+                    name: 'Active Corporate Pass Requests',
+                    component: 'list-simple',
+                    position: { x: 0, y: 21 },
+                    width: 48,
+                    height: 14,
+                    componentProps: {
+                        listTitle: 'Active Corporate Pass Requests',
+                        table: 'x_temp3_corppass_request',
+                        query: 'active=true^ORDERBYDESCsys_created_on',
+                        fixedQuery: '',
+                        columns: 'number,request_type,pass_status,requested_for,corppass_role,assignment_group,sys_created_on',
+                        limit: 20,
+                        maxColumns: 7,
+                        showBorder: true,
+                    },
+                },
+            ],
+        },
+        {
+            $id: Now.ID['cpr_dash_tab_audit'],
+            name: 'Audit & Documentation',
+            widgets: [
+                {
+                    $id: Now.ID['cpr_w_audit_docs_status'],
+                    name: 'Supporting Documents by Verification Status',
+                    component: 'donut',
+                    position: { x: 0, y: 0 },
+                    width: 24,
+                    height: 14,
+                    componentProps: {
+                        headerTitle: 'Supporting Documents by Verification Status',
+                        showHeader: true,
+                        showBorder: true,
+                        showLegend: true,
+                        showDataLabels: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: 'x_temp3_corppass_document',
+                                filterQuery: '',
+                                id: 'ds_docs',
+                            },
+                        ],
+                        groupBy: [
+                            {
+                                groupBy: [{ dataSource: 'ds_docs', groupByField: 'verification_status', isChoice: true }],
+                                maxNumberOfGroups: 'ALL',
+                                sortBy: 'value',
+                                sortByOrder: 'desc',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_docs', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                },
+                {
+                    $id: Now.ID['cpr_w_audit_closed_trend'],
+                    name: 'Closed Requests Over Time',
+                    component: 'column',
+                    position: { x: 24, y: 0 },
+                    width: 24,
+                    height: 14,
+                    componentProps: {
+                        headerTitle: 'Closed Requests Trend',
+                        showHeader: true,
+                        showBorder: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: 'x_temp3_corppass_request',
+                                filterQuery: 'active=false',
+                                id: 'ds_closed_trend',
+                            },
+                        ],
+                        metrics: [
+                            {
+                                dataSource: 'ds_closed_trend',
+                                aggregateFunction: 'COUNT',
+                                axisId: 'primary',
+                                id: 'metric_closed',
+                            },
+                        ],
+                        trendBy: {
+                            trendByFrequency: 'date',
+                            trendByFields: [{ field: 'sys_updated_on', metric: 'metric_closed' }],
+                        },
+                    },
+                },
+                {
+                    $id: Now.ID['cpr_w_audit_docs_list'],
+                    name: 'Supporting Documents Register',
+                    component: 'list-simple',
+                    position: { x: 0, y: 14 },
+                    width: 48,
+                    height: 14,
+                    componentProps: {
+                        listTitle: 'Supporting Documents Register',
+                        table: 'x_temp3_corppass_document',
+                        query: 'ORDERBYDESCsys_created_on',
+                        fixedQuery: '',
+                        columns: 'document_name,request,document_type,verification_status,verified_by,verified_on',
+                        limit: 20,
+                        maxColumns: 6,
+                        showBorder: true,
+                    },
+                },
+            ],
+        },
+    ],
+    visibilities: [],
+})
